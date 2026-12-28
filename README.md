@@ -1,4 +1,4 @@
-# astroblog
+# blog
 
 The blog for Joe Palala, built with Astro, for blog.getjoe.dev. It shares the navbar style and colour themes of [getjoe.dev](https://www.getjoe.dev).
 

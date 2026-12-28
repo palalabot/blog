@@ -1,0 +1,56 @@
+---
+import "../styles/global.css";
+
+const { title, description, type = "website" } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const home = "https://www.getjoe.dev";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.ico" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={type} />
+    <meta property="og:url" content={canonical} />
+    <!-- Apply a saved theme before first paint, so there is no flash. -->
+    <script is:inline>
+      try {
+        const t = localStorage.getItem("theme");
+        if (t === "dark" || t === "light") document.documentElement.dataset.theme = t;
+      } catch {}
+    </script>
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip" href="#content">Skip to content</a>
+    <nav aria-label="Main">
+      <a class="logo-3d" href={home}>JOE.DEV</a>
+      <div class="links">
+        <button id="theme" type="button" aria-label="Switch between light and dark theme" title="Switch theme">&#9680;</button>
+        <a class="pill" href={home}>&larr; getjoe.dev</a>
+        <a class="pill" href={`${home}/contact`}>Hire me</a>
+      </div>
+    </nav>
+    <main id="content" tabindex="-1"><slot /></main>
+    <footer>(c) {new Date().getFullYear()} Joe Palala - <a href={home}>getjoe.dev</a></footer>
+    <script>
+      document.getElementById("theme").addEventListener("click", () => {
+        const root = document.documentElement;
+        const current =
+          root.dataset.theme ??
+          (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        root.dataset.theme = current === "dark" ? "light" : "dark";
+        try {
+          localStorage.setItem("theme", root.dataset.theme);
+        } catch {}
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,46 @@
+---
+import { POSTS } from "../data/posts.js";
+import Base from "../layouts/Base.astro";
+import { formatDate } from "../lib/date.js";
+import { inline } from "../lib/inline.js";
+
+export function getStaticPaths() {
+  return POSTS.map((post) => ({ params: { slug: post.slug }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  headline: post.title,
+  author: { "@type": "Person", name: "Joe Palala", url: "https://www.getjoe.dev" },
+  datePublished: post.date,
+  mainEntityOfPage: new URL(`/${post.slug}`, Astro.site).href,
+};
+---
+
+<Base title={`${post.title} | Joe Palala`} description={post.description} type="article">
+  <script slot="head" is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd).replaceAll("<", "\\u003c")} />
+  <article>
+    <a class="back" href="/">&larr; All posts</a>
+    <header>
+      <time datetime={post.date}>{formatDate(post.date)}</time>
+      <h1>{post.title}</h1>
+      <ul class="tags">{post.tags.map((tag) => <li>{tag}</li>)}</ul>
+    </header>
+    {
+      post.body.map((item) => {
+        if (typeof item === "string") return <p set:html={inline(item)} />;
+        if ("heading" in item) return <h2>{item.heading}</h2>;
+        if ("code" in item)
+          return (
+            <figure>
+              {item.label && <figcaption>{item.label}</figcaption>}
+              <pre>{item.code}</pre>
+            </figure>
+          );
+        return <p class="callout">{item.callout}</p>;
+      })
+    }
+  </article>
+</Base>

@@ -1,0 +1,22 @@
+---
+import { POSTS } from "../data/posts.js";
+import Base from "../layouts/Base.astro";
+import { formatDate } from "../lib/date.js";
+---
+
+<Base title="Joe Palala's Blog" description="Articles by Joe Palala on software, AI-assisted delivery and the web.">
+  <h1>Blog</h1>
+  <ul class="posts">
+    {
+      POSTS.map((post) => (
+        <li>
+          <a class="card" href={`/${post.slug}`}>
+            <h2>{post.title}</h2>
+            <time datetime={post.date}>{formatDate(post.date)}</time>
+            <p>{post.description}</p>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</Base>

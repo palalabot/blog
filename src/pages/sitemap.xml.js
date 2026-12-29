@@ -1,7 +1,8 @@
 import { POSTS } from "../data/posts.js";
+import { groupByTag } from "../lib/tags.js";
 
 export function GET({ site }) {
-  const urls = ["/", ...POSTS.map((p) => `/${p.slug}`)]
+  const urls = ["/", "/tags", ...groupByTag(POSTS).map((g) => `/tags/${g.slug}`), ...POSTS.map((p) => `/${p.slug}`)]
     .map((path) => `<url><loc>${new URL(path, site).href}</loc></url>`)
     .join("");
   return new Response(

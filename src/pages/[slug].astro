@@ -3,6 +3,7 @@ import { POSTS } from "../data/posts.js";
 import Base from "../layouts/Base.astro";
 import { formatDate } from "../lib/date.js";
 import { inline } from "../lib/inline.js";
+import { tagSlug } from "../lib/tags.js";
 
 export function getStaticPaths() {
   return POSTS.map((post) => ({ params: { slug: post.slug }, props: { post } }));
@@ -26,7 +27,7 @@ const jsonLd = {
     <header>
       <time datetime={post.date}>{formatDate(post.date)}</time>
       <h1>{post.title}</h1>
-      <ul class="tags">{post.tags.map((tag) => <li>{tag}</li>)}</ul>
+      <ul class="tags">{post.tags.map((tag) => <li><a href={`/tags/${tagSlug(tag)}`}>{tag}</a></li>)}</ul>
     </header>
     {
       post.body.map((item) => {

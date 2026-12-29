@@ -1,0 +1,25 @@
+---
+import { POSTS } from "../../data/posts.js";
+import Base from "../../layouts/Base.astro";
+import { groupByTag } from "../../lib/tags.js";
+
+const groups = groupByTag(POSTS);
+const max = groups[0].posts.length;
+---
+
+<Base title="Tags | Joe Palala" description="Browse Joe Palala's articles by topic.">
+  <h1>Tags</h1>
+  <ul class="cloud">
+    {
+      groups
+        .toSorted((a, b) => a.tag.localeCompare(b.tag))
+        .map(({ tag, slug, posts }) => (
+          <li>
+            <a href={`/tags/${slug}`} style={`font-size:${(0.875 + (1.25 * (posts.length - 1)) / Math.max(max - 1, 1)).toFixed(3)}rem`}>
+              {tag} <small>({posts.length})</small>
+            </a>
+          </li>
+        ))
+    }
+  </ul>
+</Base>

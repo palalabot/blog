@@ -1,0 +1,18 @@
+---
+import PostList from "../../components/PostList.astro";
+import { POSTS } from "../../data/posts.js";
+import Base from "../../layouts/Base.astro";
+import { groupByTag } from "../../lib/tags.js";
+
+export function getStaticPaths() {
+  return groupByTag(POSTS).map(({ tag, slug, posts }) => ({ params: { tag: slug }, props: { name: tag, posts } }));
+}
+
+const { name, posts } = Astro.props;
+---
+
+<Base title={`${name} | Joe Palala`} description={`Articles by Joe Palala tagged ${name}.`}>
+  <a class="back" href="/tags">&larr; All tags</a>
+  <h1>{name}</h1>
+  <PostList posts={posts} />
+</Base>
